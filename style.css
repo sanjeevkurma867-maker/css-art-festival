@@ -1,0 +1,451 @@
+/* ==========================
+   FLOATING ASTRONAUT CSS ART
+   PART 1
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle at top,#243b6b,#111827 70%);
+    font-family:sans-serif;
+}
+
+.space{
+    width:500px;
+    height:650px;
+    position:relative;
+}
+
+/* Stars */
+
+.star{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+.s1{top:40px;left:60px;}
+.s2{top:120px;right:70px;}
+.s3{top:220px;left:100px;}
+.s4{bottom:180px;right:120px;}
+.s5{bottom:60px;left:220px;}
+
+@keyframes twinkle{
+    from{
+        opacity:.3;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+/* Astronaut */
+
+.astronaut{
+    position:absolute;
+    left:50%;
+    top:110px;
+    transform:translateX(-50%);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateX(-50%) translateY(0);
+    }
+
+    50%{
+        transform:translateX(-50%) translateY(-18px);
+    }
+}
+
+/* Helmet */
+
+.helmet{
+    width:180px;
+    height:180px;
+    background:#eceff3;
+    border-radius:50%;
+    position:relative;
+    margin:auto;
+    border:8px solid #c7ccd4;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.glass{
+    position:absolute;
+    width:125px;
+    height:125px;
+    background:linear-gradient(#8ed9ff,#2b6cb0);
+    border-radius:50%;
+    left:50%;
+    top:22px;
+    transform:translateX(-50%);
+    overflow:hidden;
+}
+
+.glass::before{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:110px;
+    background:rgba(255,255,255,.35);
+    left:18px;
+    top:-8px;
+    transform:rotate(18deg);
+}
+
+.head{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:#f5d0a9;
+    border-radius:50%;
+    left:50%;
+    top:22px;
+    transform:translateX(-50%);
+}
+
+.eye{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:#222;
+    border-radius:50%;
+    top:32px;
+}
+
+.eye.left{
+    left:22px;
+}
+
+.eye.right{
+    right:22px;
+}
+
+.mouth{
+    position:absolute;
+    width:22px;
+    height:10px;
+    border-bottom:3px solid #222;
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    border-radius:0 0 20px 20px;
+}
+/* ==========================
+   PART 2 - BODY
+========================== */
+
+.body{
+    position:relative;
+    width:140px;
+    height:170px;
+    background:#f2f4f8;
+    margin:-10px auto 0;
+    border-radius:35px;
+    border:6px solid #c7ccd4;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+.panel{
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:#3a4d6d;
+    border-radius:12px;
+    left:50%;
+    top:45px;
+    transform:translateX(-50%);
+    border:4px solid white;
+}
+
+.panel::before{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:#ff5252;
+    border-radius:50%;
+    top:10px;
+    left:10px;
+    box-shadow:
+        20px 0 #4caf50,
+        0 20px #ffd54f,
+        20px 20px #42a5f5;
+}
+
+.backpack{
+    position:absolute;
+    width:32px;
+    height:90px;
+    background:#c7ccd4;
+    right:-18px;
+    top:25px;
+    border-radius:15px;
+}
+
+/* Arms */
+
+.arm{
+    position:absolute;
+    width:26px;
+    height:95px;
+    background:#f2f4f8;
+    border:5px solid #c7ccd4;
+    border-radius:20px;
+    top:10px;
+}
+
+.arm.left{
+    left:-28px;
+    transform:rotate(25deg);
+}
+
+.arm.right{
+    right:-28px;
+    transform:rotate(-25deg);
+}
+
+.hand{
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:#f5d0a9;
+    border-radius:50%;
+    bottom:-12px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* Legs */
+
+.leg{
+    position:absolute;
+    width:28px;
+    height:80px;
+    background:#f2f4f8;
+    border:5px solid #c7ccd4;
+    border-radius:18px;
+    bottom:-70px;
+}
+
+.leg.left{
+    left:28px;
+}
+
+.leg.right{
+    right:28px;
+}
+
+.boot{
+    position:absolute;
+    width:42px;
+    height:18px;
+    background:#4a5568;
+    border-radius:20px;
+    bottom:-10px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* Floating shadow */
+
+.astronaut::after{
+    content:"";
+    position:absolute;
+    width:140px;
+    height:18px;
+    background:rgba(0,0,0,.18);
+    border-radius:50%;
+    left:50%;
+    bottom:-120px;
+    transform:translateX(-50%);
+    filter:blur(8px);
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+.space{
+    transform:scale(.75);
+}
+
+}
+/* ==========================
+   PART 3 - FINAL POLISH
+========================== */
+
+/* Body floating */
+@keyframes bodyFloat{
+    0%,100%{
+        transform:translateX(-50%) translateY(0) rotate(0deg);
+    }
+    50%{
+        transform:translateX(-50%) translateY(-18px) rotate(2deg);
+    }
+}
+
+.astronaut{
+    animation:bodyFloat 5s ease-in-out infinite;
+}
+
+/* Blink */
+
+.eye{
+    animation:blink 5s infinite;
+    transform-origin:center;
+}
+
+@keyframes blink{
+
+0%,45%,47%,100%{
+transform:scaleY(1);
+}
+
+46%{
+transform:scaleY(.1);
+}
+
+}
+
+/* Backpack shadow */
+
+.backpack{
+    box-shadow:
+        inset -5px 0 rgba(0,0,0,.12);
+}
+
+/* Helmet shine */
+
+.glass::after{
+content:"";
+position:absolute;
+width:80px;
+height:80px;
+background:rgba(255,255,255,.18);
+border-radius:50%;
+right:-20px;
+top:-10px;
+}
+
+/* Chest lights animation */
+
+.panel::after{
+content:"";
+position:absolute;
+width:8px;
+height:8px;
+background:#00ff9d;
+border-radius:50%;
+bottom:8px;
+left:50%;
+transform:translateX(-50%);
+animation:lightBlink 1s infinite;
+}
+
+@keyframes lightBlink{
+
+0%,100%{
+opacity:1;
+}
+
+50%{
+opacity:.2;
+}
+
+}
+
+/* Planet */
+
+.space::before{
+
+content:"";
+position:absolute;
+
+width:110px;
+height:110px;
+
+border-radius:50%;
+
+background:
+radial-gradient(circle at 35% 35%,#ffe082,#ff9800);
+
+right:30px;
+top:60px;
+
+box-shadow:
+0 0 25px rgba(255,170,0,.35);
+
+}
+
+.space::after{
+
+content:"";
+
+position:absolute;
+
+width:150px;
+height:30px;
+
+border:6px solid rgba(255,255,255,.35);
+
+border-radius:50%;
+
+right:10px;
+top:98px;
+
+transform:rotate(-20deg);
+
+}
+
+/* More stars */
+
+.star{
+box-shadow:
+0 0 10px white,
+0 0 18px white;
+}
+
+/* Hover */
+
+.astronaut:hover{
+
+filter:drop-shadow(0 0 25px rgba(255,255,255,.45));
+
+}
+
+/* Small breathing effect */
+
+.body{
+
+animation:breathe 4s ease-in-out infinite;
+
+}
+
+@keyframes breathe{
+
+0%,100%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.03);
+}
+
+}
